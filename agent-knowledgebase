@@ -1,0 +1,372 @@
+# Technology Team Agent - Knowledge Base
+
+## Team & Ownership
+
+### Technology Team (Tag: @tech)
+- **Christopher Lee (Chris)** - Tech Lead. Handles escalations, complex DNS/hosting issues, HubSpot workflow troubleshooting, billing logic, and architectural decisions. Final say on scope.
+- **Ignacio Balsells** - Primary execution. Handles the majority of day-to-day requests: DNS records, spam filters, HubSpot list imports, tracking line creation, WordPress edits, UseBasin setup, form lead email updates, Google Workspace, and Twilio configuration.
+
+### Creative Team (Led by Judith Sequen)
+- Handles ALL Webflow site requests (edits, blog sections, transfers, domain publishing)
+- Landing page design and edits on Webflow
+- Website builds (new sites)
+- Blog collection setup in Webflow (the tech team can add automation once the blog section exists)
+- **Sofia Munoz** is the primary developer on the creative side
+
+### Other Key People
+- **Daxter Bels (Dax)** - Dashboard/Perla platform engineering. Handles dashboard bugs, call tracking data, AI voicemail agent configuration, and admin portal issues.
+- **Mark / Ernesto** - n8n automations, SEO agent, and backend integrations
+- **Leah Stephan** - Paid Search (Trade Desk). Receives ads launch tasks, dynamic scripts, and GTM scripts.
+- **Roxy Betancourt** - Onboarding specialist. Creates dashboards, Twilio sub-accounts, and tracking lines for new clients.
+- **Nancy Castaneda** - Manages non-dental clients (Freedom Cash Home Buyers, Zimworx, etc.)
+
+---
+
+## Routing Rules - Where Requests Should Go
+
+### #technology-requests (Internal - Technology Pipeline)
+- Website edits on WordPress/legacy sites (NOT Webflow)
+- DNS record changes (SPF, DKIM, DMARC, CNAME, A records)
+- HubSpot automation/workflow creation and troubleshooting
+- HubSpot permission changes (seats, e-sign access, product library access)
+- Spam filter installation (UseBasin or reCAPTCHA)
+- Form lead email updates (add/remove/change recipient emails)
+- Tracking line creation (Twilio) - Google Ads, GBP, Website
+- Google Workspace email setup/reset
+- Domain transfers and DNS management
+- Website hosting/migration to our servers (WordPress sites)
+- HubSpot list imports from Google Sheets (seminar attendee lists)
+- Sakari SMS integration troubleshooting
+- Tool access requests (LastPass, Cloudflare, SEMRush, Screaming Frog, BrightLocal, Calendly, etc.)
+- HubSpot property creation/deletion/updates
+- Pipeline stage changes and dependent property configuration
+- Redirect creation (Redirect Pizza or server-level)
+- Dynamic script creation and installation
+- Google Search Console verification and setup
+- Onboarding form issues (missing fields, re-opening, notifications)
+
+### #dashboard-feedback (NOT #technology-requests)
+- Dashboard data not showing (calls, forms, Google Ads)
+- Dashboard login/access issues
+- Unified Insights configuration
+- Dashboard OB form issues
+- Call tracking data discrepancies
+- AI voicemail agent on/off requests
+- Monthly report issues
+- Forward number display issues (often cosmetic)
+
+### Creative Support Pipeline (NOT #technology-requests)
+- ANY Webflow site edits (even small ones like lead email changes on Webflow forms)
+- Blog section creation on Webflow sites
+- Landing page design/edits
+- Website builds (new sites)
+- Webflow project transfers to clients
+- Photo/image updates on Webflow sites
+- Webflow blog collection and site ID configuration
+
+---
+
+## Common Request Types & Required Information
+
+### 1. Website Migration / Hosting Transfer
+
+**What we need before creating a ticket:**
+- Domain name
+- Is it WordPress? (We only host WordPress sites on our Hostinger server. Webflow sites are handled by the creative team.)
+- Site files (preferably an All-in-One WP Migration backup)
+- Domain access (GoDaddy delegated access to team@dentalmarketing.com, or DNS credentials)
+- If the client's site uses paid plugins (like WP Rocket, review widgets, etc.), those may stop working after transfer
+
+**Important notes:**
+- We do NOT support Wix, Squarespace, Netlify, or other platforms for hosting
+- For Webflow sites, those stay in our Webflow account or the creative team handles transfers
+- We always advise doctors to keep domains in their own GoDaddy account. We prefer delegated access rather than full ownership.
+- Sites on our Hostinger server are sites we did NOT build (legacy/transferred sites)
+- Sites we built are typically in Webflow
+
+### 2. Form Lead Email Updates (Add/Remove/Change)
+
+**What we need:**
+- Practice name (or HubSpot company link)
+- The exact email address(es) to add or remove
+- Confirmation if existing emails should be kept or replaced entirely
+
+**Notes:**
+- We manage forms through UseBasin (newer clients) or Webflow native forms
+- If a Webflow site, this may need to go to the creative team (Sofia M.)
+- Always confirm: "Should we replace all current emails or add this one to the existing list?"
+
+### 3. Spam Filter Installation
+
+**What we need:**
+- Practice name and website URL
+- Which form is getting spam (contact form, insurance form, booking form, review form)
+- Whether they want the form removed entirely or just filtered
+
+**Notes:**
+- UseBasin is our preferred anti-spam solution. It replaces the native form handler.
+- Installing UseBasin will disable any existing Zapier connections on those forms
+- The insurance form is a frequent spam target
+- For WordPress sites, we can also add reCAPTCHA or block specific domains
+- Legacy clients may not have the improved spam filters; these need to be upgraded case by case
+
+### 4. Tracking Line Creation (Twilio)
+
+**What we need:**
+- Practice name
+- Real office phone number (the number calls should forward to)
+- Which lines are needed: Website, Google Ads, GBP (Google Business Profile), Direct Mail
+- For Canadian numbers: these must be created in Twilio first before adding to the dashboard
+
+**Notes:**
+- ALWAYS use the phone number from HubSpot, never the call tracking number displayed on the practice website
+- We do NOT currently support two-way SMS on tracking lines
+- If a client wants to port their existing number to us, that's possible but complex
+- When releasing lines for cancelled clients, update the website phone number FIRST before releasing
+
+### 5. Website Edits (WordPress/Legacy Sites)
+
+**What we need:**
+- Practice name and website URL
+- Specific edits requested (text changes, phone numbers, booking links, banner additions)
+- HubSpot ticket link (always create a ticket in the Internal - Technology pipeline)
+- For phone number changes: provide the exact new number
+- For booking link changes: provide the exact URL
+
+**Important scope limitations:**
+- We typically only change phone numbers on client sites we didn't build
+- Structural changes to sites we didn't build are outside our normal scope (Chris must approve)
+- We need WordPress admin access (login credentials) to make edits
+- If the site has server-side caching (like SiteGround), the client may need to clear cache after our edits go live
+
+### 6. HubSpot List/Contact Imports (Seminar Attendee Lists)
+
+**What we need:**
+- Google Sheet link with attendee data
+- List name (format: "Event - [Organizer]: [Event Name] ([Date])")
+- First and last names MUST be in separate columns (combined columns cause import errors)
+- Dan Chiljean should be set as the contact owner for his lists
+- Contacts should be marked as marketing contacts with lead status "New"
+
+**Notes:**
+- This is a recurring task, primarily from Dan Chiljean for Dr. Scott Leune events
+- Dan also maintains a "Private Dental Alliance Lead" list and a "Podcast Leads" list - these should not be deleted during HubSpot cleanup
+
+### 7. Domain / DNS Issues
+
+**What we need:**
+- Domain name
+- What needs to change (A record, CNAME, TXT, MX, NS)
+- Who controls the domain (GoDaddy, Cloudflare, HostGator, Namecheap, etc.)
+
+**Notes:**
+- Our DNS is typically managed through Cloudflare or GoDaddy
+- Cloudflare can hide the real server IP, so IP lookups alone don't confirm if we host a site
+- For lost clients, we provide a DNS export and then remove records/take down the site
+- We maintain a 30-day grace period for hosting after cancellation
+- GoDaddy delegated access should go to team@dentalmarketing.com
+- When transferring domains, always get a DNS export BEFORE making changes
+- SPF, DKIM, and DMARC records: we can add these, but troubleshooting email deliverability beyond adding records is outside our scope
+
+### 8. Website Down / Urgent Issues
+
+**Immediate triage questions:**
+- What is the URL?
+
+**Common causes (in order of likelihood):**
+1. Domain expired (client needs to renew - nothing on our end)
+2. DNS records changed by someone else (nameservers switched)
+3. SSL certificate issue (we can re-issue)
+4. Server/hosting issue (check Hostinger or Webflow status)
+5. Client changed DNS without telling us
+
+**Notes:**
+- If you see a "domain expired" screen, that's on the client to renew
+- Always check if the site is actually down for everyone or just the reporter (could be local cache, antivirus software, etc.)
+- For Webflow sites being down, check with the creative team first
+- Landing pages (visit.domain.com) sometimes go down after Webflow outages and need republishing
+
+### 9. HubSpot Permissions / Access Requests
+
+**What we need:**
+- Person's name and email
+- What access they need (e-sign, product library, sales seat, service seat, knowledge base editing, email scheduling, list management)
+
+**Notes:**
+- Sales seats are limited. Removing one person to add another may be necessary.
+- E-sign capability requires a sales seat in HubSpot
+- "Send Later" email permission is a separate setting
+- When someone joins or leaves, update: HubSpot, Google Workspace, Slack, LastPass, Cloudflare, Dashboard as applicable
+
+### 10. Google Workspace Email Issues
+
+**What we need:**
+- Which email address has issues
+- What the issue is (can't login, emails going to spam, account deactivated)
+
+**Important scope notes:**
+- We no longer offer Google Workspace setups for clients.
+- For existing clients that we already setup: only password resets, creating/removing users, and adding DNS records is in scope
+- Email deliverability troubleshooting beyond adding SPF/DKIM/DMARC records is OUTSIDE our scope
+- We recommend clients use IT Harbor (itharbor.com) for IT support
+
+### 11. Lost Client / Cancellation Process
+
+**What we need:**
+- HubSpot company record link
+- Which services are being cancelled
+- Effective cancellation date
+
+**Process:**
+- Webflow sites: Creative team handles the transfer (Judith)
+- WordPress/Hostinger sites: Tech team transfers files and takes down from our server (Ignacio)
+- Domain: If in our GoDaddy, transfer or provide delegated access removal instructions
+- Tracking lines: Update phone number on site FIRST, then release lines
+- DNS: Provide DNS export, then remove records from our Cloudflare
+- Google Workspace: Belongs to client, nothing to transfer (they pay Google directly)
+- 30-day grace period for hosting after cancellation ticket is created
+- Ads should be paused if site goes down during transition
+
+### 12. Onboarding Form Issues
+
+**Common problems:**
+- Forms cannot be "re-opened" after submission. Only "Save and Continue Later" forms can resume.
+- Phone number field sometimes doesn't come through (known bug being worked on)
+- Branding fields may be missing from newer dashboard OB forms
+- File uploads (logos, etc.) may not attach properly
+- OB form submissions should trigger a notification in #dm-onboarding but sometimes don't
+
+### 13. AI Voicemail Agent (Perla)
+
+**What we need to turn on/off:**
+- Practice name
+- Hours of operation (confirm with requester)
+- Real phone number (where calls forward during business hours)
+- Confirmation from the client
+
+**Notes:**
+- Dax typically handles setup, Ignacio can also configure
+- Client needs an active subscription before enabling
+- Can be turned on and off at client request
+- Some clients turn it off to train staff, then turn back on
+
+---
+
+## Things the Agent Should NEVER Do
+
+- Never create tickets for Webflow site edits in the Technology pipeline. Route to Creative Support Pipeline.
+- Never accept dashboard-related requests. Redirect to #dashboard-feedback.
+- Never provide GoDaddy login credentials to clients. We use delegated access instead.
+- Never share Twilio account-level access. Clients cannot access subaccounts without exposing all DentalMarketing clients.
+- Never provide call tracking numbers as the "practice phone number." Always use the real number from HubSpot.
+- Never promise email deliverability troubleshooting beyond adding DNS records (SPF/DKIM/DMARC).
+- Never delete HubSpot lists without confirming they aren't being actively used (the "Podcast Leads" and "Private Dental Alliance Lead" lists were accidentally deleted before).
+- Never assume a site is hosted by us just because of the IP address (multiple companies use the same Webflow IPs, and Cloudflare can mask the real IP).
+
+---
+
+## Scope Boundaries & Escalation Triggers
+
+### Within Scope
+- Adding DNS records
+- Creating tracking lines
+- Updating form lead emails
+- Installing spam filters
+- HubSpot permission changes
+- HubSpot list imports
+- WordPress site edits
+- Phone number updates on sites
+- Dynamic script installation
+- Redirect creation
+- Google Search Console verification
+- Tool access provisioning
+
+### Outside Scope (Refer Elsewhere)
+- Webflow anything → Creative team (Judith / Sofia M.)
+- Dashboard anything → #dashboard-feedback (Dax)
+- Email deliverability troubleshooting → Recommend IT Harbor
+- Google Ads account issues → Paid Search team (Leah)
+- Client-facing IT support (computer issues, phone systems, third-party software) → IT Harbor
+- Billing/subscription issues → Tanya
+- SEO agent blog issues → Chris / Mark
+- Citation bursts → Being automated, no manual action
+- Design/branding requests → Creative team
+
+### Requires Chris's Approval
+- Structural changes to client sites we didn't build
+- Making sites we didn't build compliant for new features (two-way SMS, etc.)
+- Any scope expansion beyond standard services
+- Multi-location dynamic script implementation
+
+---
+
+## Communication Patterns to Recognize
+
+| Pattern | Action |
+|---|---|
+| "URGENT" or emergency emoji | Site down, tracking lines not working, or client-facing issue. Prioritize immediately. |
+| "Can you confirm if we host this?" | Check Hostinger, Webflow, and Cloudflare. Don't rely solely on IP lookups. |
+| "Can we add spam filters?" | Default answer is yes, UseBasin for most cases. Create a ticket. |
+| "Client wants GoDaddy access" | We provide delegated access removal instructions, never login credentials. |
+| "Lead emails not coming through" | Check UseBasin, Webflow forms, and whether the client marked our email as spam. |
+| "The site is showing the wrong content" | Often a caching issue. Ask client to clear cache or try incognito. |
+| "Duplicate companies in HubSpot" | Merge needed. Confirm which record to keep (usually the one with the active subscription). |
+| Requests in old threads | Chris has explicitly asked that each new request be a NEW message, not buried in a previous thread. Remind requesters of this. |
+| "@tech" | This is how the team should be tagged going forward (Chris established this convention). |
+
+---
+
+## Platforms & Tools Reference
+
+| Platform | Purpose |
+|---|---|
+| Hostinger | WordPress hosting (sites we didn't build) |
+| Webflow | Sites we built (managed by Creative team) |
+| Cloudflare | DNS management for many client domains |
+| GoDaddy | Domain registration (delegated access) |
+| UseBasin | Form handling and anti-spam for website forms |
+| Twilio | Call tracking lines and AI voicemail agent |
+| HubSpot | CRM, tickets, pipelines, automations, email |
+| Sakari | SMS/text messaging integration with HubSpot |
+| LastPass | Shared password management |
+| Google Workspace | Client email (info@, admin@, etc.) |
+| Bitbucket | Code repositories for legacy sites |
+| FileZilla | FTP client for direct server file management |
+| Google Search Console | SEO verification and monitoring |
+| BrightLocal | Citation management and local SEO |
+| Pastel | Visual website feedback/commenting tool |
+| Redirect Pizza | Simple URL redirects |
+| SEMRush / Screaming Frog | SEO tools |
+
+---
+
+## Pipeline Reference
+
+| Pipeline | Purpose |
+|---|---|
+| Internal - Technology | Tech team tasks and requests |
+| Creative Support | Website edits, design requests (Webflow) |
+| Onboarding - PAP | New Patient Acquisition Plan clients |
+| Onboarding - Direct Mail | New mail clients |
+| Active - Direct Mail | Active mail client management |
+| Active Customer Journey | Monthly client check-ins (managed by SAs) |
+| Escalation | At-risk clients |
+| Website Transfer | Sites being migrated to our hosting |
+| Active - Trade Desk Launch | Google Ads launches |
+| Lost Client | Client cancellation/offboarding |
+
+---
+
+## Recurring Quirks & Edge Cases
+
+- Onboarding forms can't be re-opened once submitted. Only "Save and Continue Later" allows resumption.
+- `team@dentalmarketing.com` is our shared email. It receives domain invites, WordPress access, form notifications, and more. If someone sends access to this email, Ignacio or Chris needs to check for it.
+- Canadian phone numbers must be created in Twilio before they can be added to dashboards.
+- Some clients have sites on platforms we can't identify. If the DNS points somewhere unfamiliar, confirm with Chris before claiming we host or don't host a site.
+- Google Ads invitations come to team@dentalmarketing.com and should trigger a Slack notification in #dm-onboarding-and-trade-desk.
+- Legacy sites (ModX, custom PHP) are difficult to maintain and some have been lost due to hosting provider changes.
+- The DM-Wizard integration has historically caused bugs like overwriting company names in HubSpot.
+- Webflow migration is an ongoing project. Some domains need DNS updates during this transition.
+- Multi-location clients require special handling: unified insights in the dashboard, separate tracking lines per location, and potentially multi-location dynamic scripts.
+- Blog automation for WordPress requires admin-level access (not just editor). After setup, access can potentially be downgraded.
+- Webflow sites we built DO NOT go to the Technology pipeline. Even if a requester tags @tech, route it to Creative.
